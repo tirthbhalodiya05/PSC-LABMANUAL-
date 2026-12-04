@@ -4,38 +4,26 @@
 
 int main() 
 {
-    int n, i, j, val, found = 0;
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
+    char str1[100], str2[100];
+    int i = 0, isSame = 1;
 
-    int arr[n];
-    printf("Enter %d elements:\n", n);
-    for (i = 0; i < n; i++) {
-        scanf("%d", &arr[i]);
-    }
+    printf("Enter first string: ");
+    scanf("%s", str1);
+    printf("Enter second string: ");
+    scanf("%s", str2);
 
-    printf("Enter the element to delete: ");
-    scanf("%d", &val);
-
-    // Search and delete the first occurrence
-    for (i = 0; i < n; i++) {
-        if (arr[i] == val) {
-            found = 1;
-            for (j = i; j < n - 1; j++) {
-                arr[j] = arr[j + 1];
-            }
-            n--;
+    while (str1[i] != '\0' || str2[i] != '\0') {
+        if (str1[i] != str2[i]) {
+            isSame = 0;
             break;
         }
+        i++;
     }
 
-    if (!found) {
-        printf("Element %d not found in the array.\n", val);
+    if (isSame == 1) {
+        printf("Given strings are same\n");
     } else {
-        printf("Array after deletion:\n");
-        for (i = 0; i < n; i++) {
-            printf("%d ", arr[i]);
-        }
+        printf("Given strings are not same\n");
     }
 
     return 0;

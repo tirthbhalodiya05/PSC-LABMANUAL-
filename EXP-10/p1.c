@@ -21,7 +21,7 @@ int main() {
 
     // Read and display Title
     printf("Enter Book Title: ");
-    scanf("%[^\n]", b.title);
+    scanf("%[^\n]s", b.title);
     printf("Title: %s\n\n", b.title);
 
     // Read and display Price
